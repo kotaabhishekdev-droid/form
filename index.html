@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Foxconn India Pvt Ltd – Candidate Details</title>
+  <style>
+    :root {
+      --brown: #65452f;
+      --brown-dark: #503522;
+      --cream: #fffaf4;
+      --blue: #1457a6;
+      --text: #292929;
+      --muted: #6b625c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        linear-gradient(rgba(25, 18, 13, .40), rgba(25, 18, 13, .40)),
+        url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2000&q=85")
+        center/cover fixed no-repeat;
+    }
+    .page { width: min(720px, calc(100% - 28px)); margin: 0 auto; padding: 28px 0 90px; }
+    header { text-align: center; color: white; padding: 8px 12px 24px; text-shadow: 0 2px 5px #222; }
+    header h1 { margin: 0 0 12px; font-size: clamp(25px, 4vw, 34px); font-weight: 500; }
+    header p { margin: 0; font-size: 16px; }
+    .question {
+      background: white;
+      margin: 0 0 14px;
+      border-radius: 2px;
+      overflow: hidden;
+      box-shadow: 0 3px 12px rgba(0,0,0,.18);
+    }
+    .question h2 {
+      margin: 0;
+      padding: 12px 18px;
+      color: white;
+      background: var(--brown);
+      font-size: 16px;
+      font-weight: 500;
+    }
+    .field { padding: 17px 20px 20px; }
+    input[type="text"], input[type="tel"], input[type="date"], input[type="number"], select {
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid #d6d6d6;
+      border-radius: 0;
+      padding: 10px 2px;
+      font-size: 15px;
+      outline: none;
+      background: transparent;
+      color: var(--text);
+    }
+    input:focus, select:focus { border-bottom: 2px solid var(--brown); }
+    .options { display: grid; gap: 14px; }
+    .options label { display: flex; align-items: center; gap: 11px; cursor: pointer; font-size: 15px; }
+    input[type="radio"] { accent-color: var(--brown); width: 18px; height: 18px; margin: 0; }
+    input[type="file"] { display: block; width: 100%; font-size: 14px; }
+    .hint { margin: 9px 0 0; font-size: 12px; color: var(--muted); }
+    .required { color: #b3261e; }
+    .actions { display: flex; justify-content: center; gap: 12px; padding: 8px 0 20px; }
+    button {
+      border: 0; border-radius: 4px; padding: 12px 24px; cursor: pointer;
+      font-weight: 600; font-size: 14px;
+    }
+    .submit { color: white; background: var(--brown); }
+    .submit:hover { background: var(--brown-dark); }
+    .reset { color: var(--brown); background: white; }
+    .progress-wrap {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 5;
+      background: var(--brown); color: white; padding: 10px 14px; text-align: center;
+    }
+    .progress {
+      display: inline-block; min-width: 150px; background: white; color: #44352c;
+      border-radius: 7px; padding: 7px 18px; font-size: 12px;
+    }
+    .overlay {
+      position: fixed; inset: 0; z-index: 10; display: flex; align-items: center;
+      justify-content: center; padding: 18px; background: rgba(0,0,0,.78);
+    }
+    .welcome {
+      width: min(860px, 100%); background: white; padding: 28px 20px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.35);
+    }
+    .welcome h2 { margin: 0 0 22px; color: var(--blue); text-align: center; font-size: 24px; font-weight: 500; }
+    .welcome input { width: 100%; border: 0; border-bottom: 1px solid var(--blue); padding: 10px 2px; font-size: 18px; outline: none; }
+    .welcome-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 18px; }
+    .cancel { background: #eee; color: var(--blue); }
+    .start { background: var(--blue); color: white; }
+    .error { color: #b3261e; font-size: 13px; margin-top: 8px; }
+    .success {
+      display: none; background: #e9f5eb; color: #1d5d2b; border: 1px solid #b8dfbf;
+      border-radius: 4px; padding: 14px; margin-bottom: 14px;
+    }
+    @media (max-width: 520px) {
+      .page { width: calc(100% - 18px); padding-top: 18px; }
+      .field { padding: 15px; }
+      .welcome { padding: 24px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>Foxconn India Pvt Ltd</h1>
+      <p>Candidate Details</p>
+    </header>
+
+    <div id="successMessage" class="success" role="status">
+      Your details have been validated. This demo form does not send data to Foxconn or SurveyHeart.
+      Connect it to an approved backend before collecting or submitting real applications.
+    </div>
+
+    <form id="candidateForm">
+      <section class="question">
+        <h2>1. Date of application <span class="required">*</span></h2>
+        <div class="field"><input type="date" name="applicationDate" required aria-label="Date of application"></div>
+      </section>
+
+      <section class="question">
+        <h2>2. Mobile Number <span class="required">*</span></h2>
+        <div class="field"><input type="tel" name="mobile" placeholder="Enter 10-digit mobile number" pattern="[6-9][0-9]{9}" maxlength="10" required></div>
+      </section>
+
+      <section class="question">
+        <h2>3. Name as per SSC <span class="required">*</span></h2>
+        <div class="field"><input type="text" name="candidateName" placeholder="Enter full name as per SSC certificate" required></div>
+      </section>
+
+      <section class="question">
+        <h2>4. Date of Birth <span class="required">*</span></h2>
+        <div class="field"><input type="date" name="dob" required aria-label="Date of Birth"></div>
+      </section>
+
+      <section class="question">
+        <h2>5. Father Name <span class="required">*</span></h2>
+        <div class="field"><input type="text" name="fatherName" placeholder="Enter father's name" required></div>
+      </section>
+
+      <section class="question">
+        <h2>6. Mother Name <span class="required">*</span></h2>
+        <div class="field"><input type="text" name="motherName" placeholder="Enter mother's name" required></div>
+      </section>
+
+      <section class="question">
+        <h2>7. Emergency Contact number <span class="required">*</span></h2>
+        <div class="field"><input type="tel" name="emergencyContact" placeholder="Enter 10-digit emergency contact number" pattern="[6-9][0-9]{9}" maxlength="10" required></div>
+      </section>
+
+      <section class="question">
+        <h2>8. Qualification <span class="required">*</span></h2>
+        <div class="field options">
+          <label><input type="radio" name="qualification" value="SSC" required> SSC</label>
+          <label><input type="radio" name="qualification" value="INTER"> INTER</label>
+          <label><input type="radio" name="qualification" value="DEGREE"> DEGREE</label>
+          <label><input type="radio" name="qualification" value="DIPLOMA"> DIPLOMA</label>
+        </div>
+      </section>
+
+      <section class="question">
+        <h2>9. School or College Name <span class="required">*</span></h2>
+        <div class="field"><input type="text" name="institution" placeholder="Enter school or college name" required></div>
+      </section>
+
+      <section class="question">
+        <h2>10. Gender <span class="required">*</span></h2>
+        <div class="field options">
+          <label><input type="radio" name="gender" value="Female" required> Female</label>
+          <label><input type="radio" name="gender" value="Male"> Male</label>
+          <label><input type="radio" name="gender" value="Other"> Other</label>
+        </div>
+      </section>
+
+      <section class="question">
+        <h2>11. Village Name <span class="required">*</span></h2>
+        <div class="field"><input type="text" name="village" placeholder="Enter village name" required></div>
+      </section>
+
+      <section class="question">
+        <h2>12. Mandal Name <span class="required">*</span></h2>
+        <div class="field"><input type="text" name="mandal" placeholder="Enter mandal name" required></div>
+      </section>
+
+      <section class="question">
+        <h2>13. District name <span class="required">*</span></h2>
+        <div class="field"><input type="text" name="district" placeholder="Enter district name" required></div>
+      </section>
+
+      <section class="question">
+        <h2>14. Near City</h2>
+        <div class="field"><input type="text" name="nearCity" placeholder="Enter nearest city"></div>
+      </section>
+
+      <section class="question">
+        <h2>15. State Name <span class="required">*</span></h2>
+        <div class="field"><input type="text" name="state" placeholder="Enter state name" required></div>
+      </section>
+
+      <section class="question">
+        <h2>16. UPLOAD AADHAAR CARD FRONT <span class="required">*</span></h2>
+        <div class="field">
+          <input type="file" name="aadhaarFront" accept="image/*,.pdf" required>
+          <p class="hint">Maximum allowed file size is 50MB.</p>
+        </div>
+      </section>
+
+      <section class="question">
+        <h2>17. UPLOAD AADHAAR CARD BACK <span class="required">*</span></h2>
+        <div class="field">
+          <input type="file" name="aadhaarBack" accept="image/*,.pdf" required>
+          <p class="hint">Maximum allowed file size is 50MB.</p>
+        </div>
+      </section>
+
+      <section class="question">
+        <h2>18. Upload PAN card</h2>
+        <div class="field">
+          <input type="file" name="panCard" accept="image/*,.pdf">
+          <p class="hint">Maximum allowed file size is 50MB.</p>
+        </div>
+      </section>
+
+      <section class="question">
+        <h2>19. Upload passport-size photo recently <span class="required">*</span></h2>
+        <div class="field">
+          <input type="file" name="passportPhoto" accept="image/*" required>
+          <p class="hint">Maximum allowed file size is 50MB.</p>
+        </div>
+      </section>
+
+      <section class="question">
+        <h2>20. Age Limit <span class="required">*</span></h2>
+        <div class="field options">
+          <label><input type="radio" name="age" value="18" required> 18</label>
+          <label><input type="radio" name="age" value="19"> 19</label>
+          <label><input type="radio" name="age" value="20"> 20</label>
+          <label><input type="radio" name="age" value="21"> 21</label>
+          <label><input type="radio" name="age" value="22"> 22</label>
+          <label><input type="radio" name="age" value="23"> 23</label>
+          <label><input type="radio" name="age" value="24"> 24</label>
+          <label><input type="radio" name="age" value="25"> 25</label>
+          <label><input type="radio" name="age" value="26"> 26</label>
+          <label><input type="radio" name="age" value="27"> 27</label>
+          <label><input type="radio" name="age" value="28"> 28</label>
+          <label><input type="radio" name="age" value="29"> 29</label>
+          <label><input type="radio" name="age" value="30"> 30</label>
+        </div>
+      </section>
+
+      <section class="question">
+        <h2>21. Single or married <span class="required">*</span></h2>
+        <div class="field options">
+          <label><input type="radio" name="maritalStatus" value="Single" required> Single</label>
+          <label><input type="radio" name="maritalStatus" value="Married"> Married</label>
+        </div>
+      </section>
+
+      <div id="formError" class="error" role="alert"></div>
+      <div class="actions">
+        <button type="reset" class="reset">Clear form</button>
+        <button type="submit" class="submit">SUBMIT ✓</button>
+      </div>
+    </form>
+  </main>
+
+  <div class="progress-wrap"><span class="progress" id="progress">Answered 0 of 21</span></div>
+
+  <div class="overlay" id="welcomeOverlay">
+    <div class="welcome">
+      <h2>Enter your Details</h2>
+      <input type="text" id="introName" placeholder="Name" autocomplete="name" aria-label="Your name">
+      <div id="introError" class="error"></div>
+      <div class="welcome-actions">
+        <button type="button" class="cancel" id="cancelStart">CANCEL</button>
+        <button type="button" class="start" id="startForm">START FORM</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('candidateForm');
+    const progress = document.getElementById('progress');
+    const overlay = document.getElementById('welcomeOverlay');
+    const introName = document.getElementById('introName');
+
+    function updateProgress() {
+      const names = [...new Set([...form.querySelectorAll('[name]')].map(el => el.name))];
+      let answered = 0;
+      names.forEach(name => {
+        const group = [...form.querySelectorAll(`[name="${CSS.escape(name)}"]`)];
+        const first = group[0];
+        let filled = false;
+        if (first.type === 'radio' || first.type === 'checkbox') {
+          filled = group.some(el => el.checked);
+        } else if (first.type === 'file') {
+          filled = group.some(el => el.files && el.files.length > 0);
+        } else {
+          filled = group.some(el => el.value.trim() !== '');
+        }
+        if (filled) answered++;
+      });
+      progress.textContent = `Answered ${answered} of 21`;
+    }
+
+    form.addEventListener('input', updateProgress);
+    form.addEventListener('change', updateProgress);
+    form.addEventListener('reset', () => setTimeout(updateProgress, 0));
+
+    document.getElementById('startForm').addEventListener('click', () => {
+      if (!introName.value.trim()) {
+        document.getElementById('introError').textContent = 'Please enter your name to start.';
+        introName.focus();
+        return;
+      }
+      document.getElementById('introError').textContent = '';
+      overlay.style.display = 'none';
+      document.querySelector('[name="candidateName"]').value = introName.value.trim();
+      updateProgress();
+    });
+
+    document.getElementById('cancelStart').addEventListener('click', () => {
+      overlay.style.display = 'none';
+    });
+
+    form.addEventListener('change', event => {
+      if (event.target.type === 'file' && event.target.files.length) {
+        const file = event.target.files[0];
+        if (file.size > 50 * 1024 * 1024) {
+          alert('File size must not exceed 50MB.');
+          event.target.value = '';
+          updateProgress();
+        }
+      }
+    });
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const error = document.getElementById('formError');
+      error.textContent = '';
+      if (!form.reportValidity()) return;
+
+      const mobile = form.elements.mobile.value;
+      const emergency = form.elements.emergencyContact.value;
+      if (!/^[6-9]\d{9}$/.test(mobile) || !/^[6-9]\d{9}$/.test(emergency)) {
+        error.textContent = 'Please enter valid 10-digit Indian mobile numbers.';
+        return;
+      }
+
+      const dob = new Date(form.elements.dob.value);
+      const appDate = new Date(form.elements.applicationDate.value);
+      if (dob > appDate) {
+        error.textContent = 'Date of Birth cannot be after the Date of application.';
+        return;
+      }
+
+      document.getElementById('successMessage').style.display = 'block';
+      document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
